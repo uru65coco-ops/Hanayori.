@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanayori. — 佐藤 遼 / Japanese Coach</title>
+<meta name="claude:search" content="A freelance portfolio site for the brand Hanayori., shown as a holographic business card that tears like a boarding pass. Visitors read the concept and profile, browse services grouped into lessons, language support and creative work, and view past works. Soft off-white paper look with script logo, typewriter text, dotted flight routes on a world map, and Japanese, English and Korean switching.">
+<meta name="description" content="Hanayori. — Where New Connections Bloom. 日本語コーチ 佐藤遼のポートフォリオ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Zen+Kaku+Gothic+New:wght@300;400;500&family=Zen+Old+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F0EC; --card:#F9F7F4; --ink:#3B4A8A; --ink-soft:#6D78A8; --text:#3A3D4F; --muted:#8A8C99;
+  --blue:#5876D2; --pink:#E27AA8; --line:#D9D3CC;
+  --holo:linear-gradient(105deg,#4f6cf0 0%,#9a5cf2 14%,#ea4f9c 28%,#ff8fb8 38%,#3fb4ee 52%,#7f8cff 64%,#e65bb0 78%,#43c2e8 90%,#7a62f0 100%);
+  --script:'Allura',cursive; --mono:'Courier Prime',monospace; --min:'Zen Old Mincho',serif; --body:'Zen Kaku Gothic New',sans-serif;
+  --shadow:0 1px 1px rgba(60,55,50,.06),0 10px 24px -6px rgba(60,55,50,.16),0 30px 60px -30px rgba(60,55,50,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);font-weight:300;color:var(--text);background:var(--paper);overflow-x:hidden;line-height:2.05;font-size:15.5px;letter-spacing:.04em;-webkit-font-smoothing:antialiased}
+/* paper grain */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .4  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:inherit}
+p,h3{word-break:auto-phrase}
+img{display:block;max-width:100%}
+
+.holo{padding-bottom:.22em;margin-bottom:-.22em;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%) 200% 0/250% 100% no-repeat,var(--holo) 0 50%/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:holo 7s ease-in-out infinite alternate}
+@keyframes holo{0%,35%{background-position:200% 0,0% 50%}65%{background-position:-100% 0,60% 50%}100%{background-position:-100% 0,100% 50%}}
+.sparkle{position:absolute;width:14px;height:14px;color:var(--ink);animation:twinkle 3.2s ease-in-out infinite}
+.sparkle svg{width:100%;height:100%;display:block}
+@keyframes twinkle{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+
+/* ---------- header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 36px;transition:background .4s,box-shadow .4s}
+header.solid{background:rgba(243,240,236,.86);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.logo{font-family:var(--script);font-size:34px;line-height:1;text-decoration:none;padding-top:4px}
+nav{display:flex;gap:30px}
+nav a{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--ink);text-decoration:none;position:relative}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;border-bottom:1.5px dotted var(--pink);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+nav a:hover::after{transform:scaleX(1)}
+
+/* ---------- common ---------- */
+section{position:relative}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.3em;color:var(--ink-soft);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;border-top:1.5px dotted var(--ink-soft)}
+h2{font-family:var(--min);font-weight:400;font-size:clamp(26px,3.6vw,38px);line-height:1.6;letter-spacing:.08em;color:var(--text);margin:14px 0 36px;word-break:auto-phrase}
+h2 .en{display:block;font-family:var(--script);font-size:clamp(34px,4.4vw,48px);letter-spacing:0;line-height:1.1;margin-bottom:4px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.dotline{border-top:1.5px dotted var(--line)}
+
+/* ---------- HERO (business card) ---------- */
+#hero{overflow:hidden;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:110px 20px 80px;perspective:1400px}
+.bcard{position:relative;width:min(900px,94vw);background:var(--card);border-radius:26px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 23%;transform-style:preserve-3d;transition:transform .25s ease-out;opacity:0;animation:cardIn 1.4s .2s cubic-bezier(.2,.7,.2,1) forwards}
+/* ---- tear-off stub ---- */
+.bcard{background:none;box-shadow:none;filter:drop-shadow(0 10px 18px rgba(60,55,50,.14)) drop-shadow(0 1px 1px rgba(60,55,50,.08));cursor:pointer}
+.b-main{background:var(--card);border-radius:26px 0 0 26px}
+.b-stub{background:var(--card);border-radius:0 26px 26px 0;position:relative;transition:transform .35s cubic-bezier(.3,.7,.3,1)}
+.bcard:not(.torn):hover .b-stub{transform:translateX(5px) rotate(1deg)}
+.bcard.tug .b-stub{transform:translateX(16px) rotate(3deg)!important;transition:transform .16s ease-out}
+.bcard.torn .b-stub{animation:stubFall 1.1s cubic-bezier(.45,.05,.75,.45) forwards;pointer-events:none}
+.bcard.torn .b-stub,.bcard.tug .b-stub{-webkit-mask:radial-gradient(circle at 0 6px,transparent 3px,#000 3.6px) 0 0/100% 12px;mask:radial-gradient(circle at 0 6px,transparent 3px,#000 3.6px) 0 0/100% 12px}
+.bcard.torn .b-main{-webkit-mask:radial-gradient(circle at 100% 6px,transparent 3px,#000 3.6px) 0 0/100% 12px;mask:radial-gradient(circle at 100% 6px,transparent 3px,#000 3.6px) 0 0/100% 12px}
+.bcard.torn::after{opacity:0}
+@keyframes stubFall{0%{transform:translateX(16px) rotate(3deg)}25%{transform:translate(34px,-14px) rotate(8deg)}100%{transform:translate(90px,110vh) rotate(38deg);opacity:.2}}
+.bcard.reissue .b-stub{animation:stubIn .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes stubIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(30px) rotateX(8deg)}to{opacity:1;transform:none}}
+.bcard::after{content:"";position:absolute;inset:0;border-radius:26px;pointer-events:none;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);background-size:300% 100%;background-position:var(--gx,100%) 0;mix-blend-mode:soft-light}
+.b-main{position:relative;padding:clamp(44px,7vw,72px) 7% clamp(36px,5.5vw,56px);display:flex;flex-direction:column;justify-content:center;gap:clamp(34px,5.5vw,58px)}
+.b-logo{position:relative;margin-top:2%;display:inline-block;font-size:clamp(58px,9.8vw,112px);line-height:1}
+.b-logo .word{font-family:var(--script);font-size:1em;line-height:1;display:inline-block;padding:.04em .12em .26em .02em;margin-bottom:-.26em;filter:drop-shadow(0 1px 0 rgba(255,255,255,.95)) drop-shadow(0 3px 10px rgba(150,110,230,.28)) drop-shadow(0 0 18px rgba(234,79,156,.12))}
+.b-tag{font-family:var(--mono);font-style:italic;font-weight:700;font-size:clamp(12px,1.55vw,16px);color:var(--ink);letter-spacing:.05em;margin-top:2%;padding-left:12%}
+.b-trail{position:absolute;left:calc(100% - .25em);top:6%;width:1.55em;height:auto;overflow:visible;pointer-events:none}
+.b-trail #trail{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-dasharray:1 5;stroke-linecap:round}
+.b-plane{fill:var(--pink)}
+.b-info{display:grid;grid-template-columns:auto 1px auto;gap:0 26px;align-items:center;font-family:var(--mono);color:var(--ink);font-size:clamp(11px,1.35vw,14px);line-height:1.9}
+.b-info .sep{background:var(--line);height:100%}
+.b-info .nm{font-family:var(--min);font-weight:600;letter-spacing:.12em}
+.b-info .nm span{font-family:var(--mono);font-weight:400;letter-spacing:.03em;margin-left:.6em}
+.b-info a{text-decoration:none}
+.mi{font-family:"Segoe UI Symbol","Apple Symbols",sans-serif;font-style:normal;color:var(--pink);margin-right:.45em;font-size:1.05em}
+.mail .mi{margin-right:0;font-size:1.3em}
+.b-stub{border-left:1.6px dotted var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;font-family:var(--mono);color:var(--ink);text-align:center}
+.b-stub .route{font-size:clamp(14px,2vw,22px);letter-spacing:.25em;line-height:1.6}
+.b-stub .route i{display:block;font-style:normal;font-size:.9em;letter-spacing:0}
+.b-stub .go{font-size:clamp(11px,1.3vw,13.5px);letter-spacing:.12em;text-decoration:none;color:var(--ink-soft);display:flex;flex-direction:column;align-items:center;gap:6px}
+.b-stub .go b{display:block;width:1.5px;height:34px;background:linear-gradient(var(--ink-soft) 50%,transparent 0) 0 0/1.5px 6px;animation:drip 2s linear infinite}
+@keyframes drip{to{background-position:0 12px}}
+.hero-note{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.3em;color:var(--muted)}
+
+/* ---------- CONCEPT ---------- */
+#concept{padding:150px 0 120px;text-align:center}
+#concept .eyebrow{justify-content:center}
+#concept .eyebrow::after{content:"";width:28px;border-top:1.5px dotted var(--ink-soft)}
+.concept-en{font-family:var(--script);font-size:clamp(40px,6vw,68px);line-height:1.2;margin:18px 0 10px}
+.concept-ja{font-family:var(--min);font-size:clamp(19px,2.4vw,24px);letter-spacing:.14em;color:var(--text)}
+.concept-body{max-width:600px;margin:38px auto 0;text-align:left}
+.concept-body p+p{margin-top:16px}
+
+/* ---------- MAP ---------- */
+#map .stick{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 20px 70px}
+#arcs{transition:opacity .8s ease}
+.map-head{text-align:center;margin-bottom:12px}
+.map-head .route{font-family:var(--mono);font-size:clamp(15px,2vw,19px);letter-spacing:.35em;color:var(--ink)}
+.map-head p{font-size:13.5px;color:var(--muted);margin-top:2px}
+.map-card{position:relative;width:min(980px,96vw);background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:2.5% 3% 2%}
+.map-card svg{width:100%;height:auto;display:block;overflow:visible}
+.map-card .dot{fill:#D6D2D6}
+.map-card .jp{fill:url(#holoGrad)}
+.arc{fill:none;stroke:var(--blue);stroke-width:1.1;stroke-linecap:round}
+.arc-dash{fill:none;stroke:var(--card);stroke-width:2.2;stroke-dasharray:1.8 2.6}
+.arrow{fill:var(--blue);opacity:0;transition:opacity .4s}
+.arrow.on{opacity:1}
+.pulse{fill:none;stroke:var(--pink);stroke-width:.8;animation:pulse 2.6s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{from{transform:scale(.4);opacity:.9}to{transform:scale(3);opacity:0}}
+.map-card .sig{position:absolute;right:4%;bottom:4%;font-family:var(--mono);color:var(--ink);font-size:clamp(11px,1.4vw,14px);letter-spacing:.06em}
+.map-counter{margin-top:16px;font-family:var(--mono);font-size:12px;letter-spacing:.25em;color:var(--ink-soft)}
+
+/* ---------- ABOUT ---------- */
+#about{padding:150px 0}
+.about-grid{display:grid;grid-template-columns:300px 1fr;gap:70px;align-items:start}
+.profile{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:34px 28px;position:relative}
+.photo{position:relative;margin:0 0 24px;padding:4px;border-radius:20px;background:var(--holo);background-size:300% 100%;animation:holoFrame 7s ease-in-out infinite alternate;box-shadow:0 8px 24px rgba(150,110,230,.22)}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 30%;border-radius:16px}
+.photo::after{content:"✦";position:absolute;right:-8px;top:-12px;font-size:22px;color:#7a62f0;text-shadow:0 0 8px rgba(255,255,255,.9)}
+@keyframes holoFrame{from{background-position:0% 50%}to{background-position:100% 50%}}
+.profile .label{font-family:var(--mono);font-size:11.5px;letter-spacing:.3em;color:var(--ink-soft)}
+.profile .name{font-family:var(--min);font-size:30px;letter-spacing:.2em;margin-top:18px;color:var(--text)}
+.profile .roman{font-family:var(--mono);font-size:13.5px;color:var(--ink);letter-spacing:.06em}
+.profile .role{font-family:var(--script);font-size:30px;line-height:1.2;margin-top:12px}
+.profile dl{margin-top:22px;border-top:1.5px dotted var(--line);padding-top:16px;font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+.profile dt{font-family:var(--mono);color:var(--ink-soft);letter-spacing:.1em}
+.about-text p{margin-bottom:18px;max-width:620px}
+.pillars{list-style:none;margin:6px 0 26px;max-width:620px;display:grid;gap:4px}
+.pillars li{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:14px 0;border-bottom:1.3px dotted var(--line)}
+.pillars li:last-child{border-bottom:none}
+.pillars b{font-family:var(--min);font-weight:600;font-size:17px;letter-spacing:.1em;color:var(--ink);white-space:nowrap}
+.pillars b::before{content:"✦ ";color:var(--pink);font-size:11px;vertical-align:2px}
+.pillars span{font-size:14px;line-height:1.9;color:var(--text)}
+@media (max-width:640px){.pillars li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.tags span{font-size:12.5px;padding:4px 16px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+
+/* ---------- SERVICE (tickets) ---------- */
+#service{padding:140px 0}
+.tickets{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.sg{display:flex;align-items:flex-start;gap:18px;margin:64px 0 26px;padding-bottom:16px;border-bottom:1.4px dotted var(--pink)}
+.sg:first-of-type{margin-top:10px}
+.sg-no{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--pink);padding-top:14px;min-width:28px}
+.sg-t{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.sg-en{font-family:var(--script);font-size:46px;line-height:1.1}
+.sg-ja{font-family:var(--min);font-size:18px;letter-spacing:.12em;color:var(--text)}
+.sg p{font-size:13.5px;color:var(--ink-soft);margin-top:4px}
+.ticket .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ticket .aud{display:flex;gap:6px}
+.ticket .aud span{white-space:nowrap;font-size:11px;letter-spacing:.06em;padding:3px 10px;border-radius:999px;background:rgba(59,74,138,.07);color:var(--ink)}
+.ticket .aud span:first-child{background:rgba(226,122,168,.12);color:#b4497a}
+.tickets>.ticket:last-child:nth-child(odd){grid-column:1/-1}
+.ticket.wide{grid-column:1/-1}
+.ticket{display:grid;grid-template-columns:minmax(0,1fr) 88px;border-radius:20px;filter:drop-shadow(0 8px 14px rgba(60,55,50,.12)) drop-shadow(0 1px 1px rgba(60,55,50,.07));transition:transform .45s cubic-bezier(.2,.7,.2,1);cursor:pointer;outline:none}
+.ticket .main{background:var(--card);border-radius:20px 0 0 20px}
+.ticket .stub{background:var(--card);border-radius:0 20px 20px 0;transition:transform .35s cubic-bezier(.3,.7,.3,1)}
+.ticket:hover .stub,.ticket:focus-visible .stub{transform:translateX(5px) rotate(1.2deg)}
+.ticket .stub .more{font-size:10px;letter-spacing:.15em;color:var(--pink);margin-top:10px;writing-mode:horizontal-tb}
+.ticket.tug .stub{transform:translateX(14px) rotate(3deg)!important;transition:transform .16s ease-out}
+.ticket.tug .stub,.ticket.torn .stub{-webkit-mask:radial-gradient(circle at 0 6px,transparent 3px,#000 3.6px) 0 0/100% 12px;mask:radial-gradient(circle at 0 6px,transparent 3px,#000 3.6px) 0 0/100% 12px}
+.ticket.torn .main{-webkit-mask:radial-gradient(circle at 100% 6px,transparent 3px,#000 3.6px) 0 0/100% 12px;mask:radial-gradient(circle at 100% 6px,transparent 3px,#000 3.6px) 0 0/100% 12px}
+.ticket.torn .stub{animation:tkFall .8s cubic-bezier(.45,.05,.75,.45) forwards}
+@keyframes tkFall{0%{transform:translateX(14px) rotate(3deg)}25%{transform:translate(30px,-12px) rotate(9deg)}100%{transform:translate(70px,70vh) rotate(36deg);opacity:0}}
+.ticket:hover{transform:translateY(-5px)}
+.ticket.torn,.ticket.tug{transform:none}
+.ticket .main{padding:30px 30px 28px}
+.ticket .self{display:block;margin-top:10px;font-weight:500;color:var(--ink)}
+.ticket .en{font-family:var(--mono);font-size:11.5px;letter-spacing:.25em;color:var(--ink-soft)}
+.ticket h3{text-wrap:balance;font-family:var(--min);font-weight:400;font-size:21px;letter-spacing:.1em;margin:8px 0 10px}
+.ticket h3.kp{word-break:keep-all;overflow-wrap:anywhere}
+.ticket p{font-size:14px;color:#55586A;line-height:1.95}
+.ticket ul{list-style:none;margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 16px;font-family:var(--mono);font-size:12px;color:var(--ink)}
+.ticket ul li::before{content:"✦ ";color:var(--pink);font-size:9px;vertical-align:2px}
+.ticket .stub{border-left:1.6px dotted var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:var(--mono);color:var(--ink)}
+.ticket .stub .no{font-family:var(--script);font-size:46px;line-height:1}
+.ticket .stub small{font-size:10px;letter-spacing:.2em;color:var(--ink-soft);writing-mode:vertical-rl;margin-top:8px}
+
+/* ---------- WORKS ---------- */
+#works{padding:140px 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.filters button{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;border:none;background:transparent;box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:6px 18px;cursor:pointer;color:var(--ink);transition:.3s}
+.filters button.on,.filters button:hover{background:var(--ink);color:#fff;box-shadow:none}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.w-card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.w-card.hide{display:none}
+.w-card:hover{transform:translateY(-5px)}
+.w-card .thumb{height:150px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.w-card .thumb::before{content:"";position:absolute;inset:-40%;background:var(--holo);background-size:200% 200%;opacity:.8;filter:blur(16px) saturate(1.15);transform:rotate(var(--r,0deg));transition:transform 1s}
+.w-card .thumb.okinawa-thumb span{font-family:var(--mono);font-size:24px;letter-spacing:.35em;padding-left:.35em}
+.w-card .photo-thumb{background:#e9e6e2}
+.w-card .photo-thumb::before{display:none}
+.w-card .photo-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.w-card:hover .photo-thumb img{transform:scale(1.05)}
+.w-card .yt-thumb{background:#fff}
+.w-card .fit-thumb{background:#fff7ef}
+.w-card .fit-thumb img{object-fit:contain;padding:0 6px}
+.w-card .cm-thumb{background:#eee9dd}
+.w-card .yt-thumb img{object-fit:contain;padding:0 6px}
+.w-card .site-thumb span{font-size:52px}
+.w-card:hover .thumb::before{transform:rotate(calc(var(--r,0deg) + 25deg)) scale(1.1)}
+.w-card .thumb span{position:relative;font-family:var(--script);font-size:46px;color:#fff;text-shadow:0 2px 12px rgba(80,80,140,.25)}
+.w-card .body{padding:20px 22px 22px;flex:1;display:flex;flex-direction:column}
+.w-card .cat{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ink-soft)}
+.w-card h3{font-family:var(--min);font-weight:400;font-size:17px;letter-spacing:.06em;line-height:1.65;margin:6px 0 8px}
+.w-card p{font-size:13.5px;color:#5A5D6E;flex:1;line-height:1.95}
+.w-card .lnk{margin-top:12px;font-family:var(--mono);font-size:12px;letter-spacing:.15em;color:var(--ink);text-decoration:none;align-self:flex-start;border-bottom:1.5px dotted var(--pink)}
+
+/* ---------- CONTACT ---------- */
+#contact{padding:140px 0 60px}
+.c-card{position:relative;max-width:860px;margin:0 auto;background:var(--card);border-radius:26px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 200px;overflow:hidden}
+.c-main{padding:56px 52px}
+.c-main h2{margin-bottom:18px}
+.c-main p{font-size:14.5px;color:#55586A}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13.5px;letter-spacing:.1em;text-decoration:none;padding:13px 26px;border-radius:999px;transition:.35s}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.pri:hover{background:var(--pink)}
+.btn.sec{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+.btn.sec:hover{background:var(--ink);color:#fff}
+.c-stub{border-left:1.6px dotted var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:var(--mono);color:var(--ink);text-align:center;padding:30px 10px}
+.c-stub .route{font-size:18px;letter-spacing:.25em;line-height:1.7}
+.c-stub .route i{display:block;font-style:normal}
+.c-stub .mail{font-size:11.5px;letter-spacing:.02em;word-break:break-all;color:var(--ink-soft)}
+footer{text-align:center;padding:70px 0 50px}
+footer .logo{font-size:42px;display:inline-block}
+footer small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.25em;color:var(--muted);margin-top:8px}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  nav{display:none}
+  .about-grid{grid-template-columns:1fr;gap:44px}
+  .profile{max-width:360px}
+  .tickets{grid-template-columns:minmax(0,1fr)}
+  .sg{margin-top:48px;gap:12px}.sg-en{font-size:38px}.sg-ja{font-size:16px}
+  .works{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  header{padding:14px 18px}
+  .logo{font-size:30px}
+  .bcard{aspect-ratio:auto;grid-template-columns:1fr;border-radius:22px}
+  .b-main{padding:44px 26px 28px;gap:34px}
+  .b-logo{font-size:78px}
+  .b-trail{left:auto;right:-2px;top:-30%;width:112px}
+  .b-tag{padding-left:4%}
+  .b-info{grid-template-columns:1fr;gap:12px}
+  .b-info .sep{height:1px;width:100%;border-top:1.5px dotted var(--line);background:none}
+  .b-stub{border-left:none;border-top:1.6px dotted var(--pink);flex-direction:row;justify-content:space-around;padding:20px 10px}
+  .b-stub .route{font-size:15px}
+  .b-stub .route i{display:inline;margin:0 .4em}
+  .b-stub .go b{display:none}
+  .b-main{border-radius:22px 22px 0 0}
+  .b-stub{border-radius:0 0 22px 22px}
+  .bcard:not(.torn):hover .b-stub{transform:none}
+  .bcard.tug .b-stub{transform:translateY(12px) rotate(1.5deg)!important}
+  .bcard.torn .b-stub,.bcard.tug .b-stub{-webkit-mask:radial-gradient(circle at 6px 0,transparent 3px,#000 3.6px) 0 0/12px 100%;mask:radial-gradient(circle at 6px 0,transparent 3px,#000 3.6px) 0 0/12px 100%}
+  .bcard.torn .b-main{-webkit-mask:radial-gradient(circle at 6px 100%,transparent 3px,#000 3.6px) 0 0/12px 100%;mask:radial-gradient(circle at 6px 100%,transparent 3px,#000 3.6px) 0 0/12px 100%}
+  .hero-note{display:none}
+  .map-card{padding:4% 3%}
+  .works{grid-template-columns:1fr}
+  .ticket{grid-template-columns:minmax(0,1fr) 64px}
+  .ticket .main{padding:26px 22px}
+  .ticket .stub .no{font-size:36px}
+  .ticket .main{border-radius:20px 0 0 20px}
+  .c-card{grid-template-columns:1fr}
+  .c-main{padding:40px 26px}
+  .c-stub{border-left:none;border-top:1.6px dotted var(--pink);flex-direction:row;flex-wrap:wrap;gap:16px;padding:22px}
+  .c-stub .route i{display:inline;margin:0 .4em}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bcard{opacity:1}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <a href="#hero" class="logo holo">Hanayori.</a>
+  <nav>
+    <a href="#concept">Concept</a>
+    <a href="#about">About</a>
+    <a href="#service">Service</a>
+    <a href="#works">Works</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="hero">
+  <div class="bcard" id="bcard">
+    <span class="sparkle" style="left:5%;top:18%" data-sp></span>
+    <span class="sparkle" style="left:66%;top:52%;width:11px;height:11px;animation-delay:1.2s" data-sp></span>
+    <div class="b-main">
+      <div>
+        <div class="b-logo"><span class="word holo">Hanayori.</span><svg class="b-trail" viewBox="0 0 240 120" aria-hidden="true">
+          <path id="trail" d="M4 92 C 30 96, 52 104, 66 92 C 80 78, 62 62, 50 74 C 38 88, 76 104, 110 88 C 150 70, 175 52, 214 34"/>
+          <g id="heroPlane" opacity="0"><path class="b-plane" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></g>
+        </svg></div>
+        <div class="b-tag">Where New Connections Bloom.</div>
+      </div>
+      <div class="b-info">
+        <div><div class="nm" data-noi18n>佐藤 遼<span>Sato Haruka</span><span>사토 하루카</span></div>Japanese Coach</div>
+        <div class="sep"></div>
+        <div><a href="mailto:hanayori.haruka@gmail.com"><span class="mi" aria-hidden="true">✉&#xFE0E;</span>hanayori.haruka@gmail.com</a><br>Online / Worldwide</div>
+      </div>
+    </div>
+    <div class="b-stub">
+      <div class="route">JPN<i>↓</i>WORLD</div>
+      <a class="go" href="#concept" id="tearGo">Tap<b></b></a>
+    </div>
+  </div>
+  <div class="hero-note">PORTFOLIO — 2026</div>
+</section>
+
+<!-- ================= CONCEPT ================= -->
+<section id="concept">
+  <div class="wrap reveal">
+    <div class="eyebrow">CONCEPT</div>
+    <div class="concept-en holo">Where New Connections Bloom.</div>
+    <div class="concept-ja">あたらしいつながりが、花ひらく場所へ。</div>
+    <div class="concept-body">
+      <p>ことばも、デザインも、ひとつのイベントも。そのむこうには、いつも新しい誰かとの出会いが待っています。</p>
+      <p>Hanayori. は、わたしが届けるひとつひとつのサービスを通して、あなたと世界のどこかがつながり、大きく花ひらいていく——そんな瞬間をつくるためのブランドです。レッスンも、教材も、デザインも、通訳も、イベントも。国やことばの境目をこえて、人と人、あなたと世界をやさしくつないでいきます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MAP ================= -->
+<section id="map">
+  <div class="stick">
+    <div class="map-head reveal">
+      <div class="route">JPN → WORLD</div>
+      <p>サービスを通して、世界中の人とつながっています</p>
+    </div>
+    <div class="map-card reveal">
+      <span class="sparkle" style="left:3%;top:6%" data-sp></span>
+      <span class="sparkle" style="left:70%;top:86%;animation-delay:1.5s" data-sp></span>
+      <svg id="mapSvg" viewBox="0 0 520 285" aria-label="日本から世界へ広がる航路の地図">
+        <defs>
+          <linearGradient id="holoGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff6fae"/><stop offset=".5" stop-color="#d9479a"/><stop offset="1" stop-color="#8a6cf5"/>
+          </linearGradient>
+        </defs>
+        <g id="dots"></g>
+        <g id="arcs"></g>
+        <circle class="pulse" cx="243" cy="116" r="4"/>
+      </svg>
+      <div class="sig">Hanayori.</div>
+    </div>
+    <div class="map-counter" id="mapCounter">CONNECTING …</div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="profile reveal">
+      <figure class="photo"><img src="img/haruka.jpg" alt="佐藤 遼（Sato Haruka）の写真" width="720" height="720" loading="lazy"></figure>
+      <div class="label">PROFILE</div>
+      <div class="name">佐藤 遼</div>
+      <div class="roman">Sato Haruka ／ 사토 하루카</div>
+      <div class="role holo">Japanese Coach</div>
+      <dl>
+        <dt>Base</dt><dd>Japan / Online</dd>
+        <dt>Lang</dt><dd>日本語・English・한국어</dd>
+        <dt>Channel</dt><dd><a href="https://www.youtube.com/@Haru-real-Japanese" target="_blank" rel="noopener">YouTube【たのしく日本語】HARUの時間</a></dd>
+      </dl>
+    </div>
+    <div class="about-text reveal">
+      <div class="eyebrow">ABOUT</div>
+      <h2><span class="en holo">About me</span>ことばで、人と世界をつなぐ。</h2>
+      <p>「Hanayori.」として活動している、佐藤 遼です。日本語コーチとして世界中の学習者をサポートしながら、ことばを軸に、教材・Webサイト・デザイン・動画・イベントまで、はば広く手がけています。</p>
+      <p>わたしのしごとは、「教える」「つくる」「つなぐ」「届ける」の4つです。</p>
+      <ul class="pillars">
+        <li><b>教える</b><span>外国人向けの日本語レッスンや企業研修、日本人向けの英語・韓国語レッスン。旅行前の「すぐ使える日本語」から、JLPT・就職面接・接客の敬語まで、一人ひとりのゴールに合わせます。</span></li>
+        <li><b>つくる</b><span>生徒さん専用の教材、企業のマニュアル教材、Webサイト、名刺やロゴのデザインまで。伝えたいことを、伝わるかたちに整えます。</span></li>
+        <li><b>つなぐ</b><span>通訳や交流イベントで、ことばや国のちがいをこえて、人と人が出会う場をつくります。</span></li>
+        <li><b>届ける</b><span>YouTube【たのしく日本語】HARUの時間やSNSで、日本のことばと文化を世界へ発信しています。</span></li>
+      </ul>
+      <p>教えるだけでも、つくるだけでもなく。4つを一人で行き来しながら、あなたと世界の「つながり」を最初から最後までかたちにできることが、わたしの強みです。</p>
+      <div class="tags">
+        <span>Japanese Coach</span><span>語学レッスン</span><span>教材・マニュアル</span><span>Web・デザイン</span><span>通訳</span><span>イベント</span><span>YouTube・SNS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICE ================= -->
+<section id="service">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">SERVICE</div>
+      <h2><span class="en holo">Service</span>できること</h2>
+    </div>
+    <div class="sg reveal">
+      <span class="sg-no">I</span>
+      <div><div class="sg-t"><span class="sg-en holo">Lesson</span><span class="sg-ja">教える</span></div><p>個人のレッスンから、企業の研修まで。</p></div>
+    </div>
+    <div class="tickets">
+      <article class="ticket reveal" data-href="service/japanese.html" tabindex="0" role="link">
+        <div class="main">
+          <div class="top"><div class="en">JAPANESE COACHING</div><div class="aud"><span>外国人向け</span><span>個人</span></div></div>
+          <h3>日本語レッスン・コーチング</h3>
+          <p>オンラインのマンツーマンレッスン。旅行・日常会話から、JLPT、就職面接、ホテル接客の敬語まで、目的に合わせて組み立てます。</p>
+          <ul><li>入門〜上級</li><li>旅行会話</li><li>JLPT</li><li>ビジネス・面接</li></ul>
+        </div>
+        <div class="stub"><span class="no holo">01</span><small>LESSON</small><span class="more">Tap ✂</span></div>
+      </article>
+      <article class="ticket reveal" data-href="service/corporate.html" tabindex="0" role="link">
+        <div class="main">
+          <div class="top"><div class="en">CORPORATE JAPANESE</div><div class="aud"><span>外国人向け</span><span>企業</span></div></div>
+          <h3 class="kp">企業向け 日本語グループレッスン</h3>
+          <p>外国人スタッフを迎える企業さま向けの、グループでの日本語レッスンです。職場の日常会話から接客・電話対応・報連相まで、業種とチームのレベルに合わせて、現場で必要な日本語を組み立てます。</p>
+          <ul><li>グループレッスン</li><li>職場の日本語</li><li>接客・敬語</li><li>研修として継続</li></ul>
+        </div>
+        <div class="stub"><span class="no holo">02</span><small>LESSON</small><span class="more">Tap ✂</span></div>
+      </article>
+      <article class="ticket reveal" data-href="service/english-korean.html" tabindex="0" role="link">
+        <div class="main">
+          <div class="top"><div class="en">ENGLISH &amp; KOREAN</div><div class="aud"><span>日本人向け</span><span>個人</span></div></div>
+          <h3>英語・韓国語レッスン（日本人向け）</h3>
+          <p>日本語を話す方に向けた英語・韓国語のレッスンです。日常会話レベルを目指す方から、旅行・仕事・推し活など目的のある方まで、一人ひとりのニーズに合わせて内容を組み立てます。</p>
+          <ul><li>英語</li><li>韓国語</li><li>日常会話</li><li>目的別カスタマイズ</li></ul>
+        </div>
+        <div class="stub"><span class="no holo">03</span><small>LESSON</small><span class="more">Tap ✂</span></div>
+      </article>
+    </div>
+    <div class="sg reveal">
+      <span class="sg-no">II</span>
+      <div><div class="sg-t"><span class="sg-en holo">Language</span><span class="sg-ja">ことばで支える</span></div><p>教材・マニュアル・通訳で、学びと仕事をサポートします。</p></div>
+    </div>
+    <div class="tickets">
+      <article class="ticket reveal" data-href="service/materials.html" tabindex="0" role="link">
+        <div class="main">
+          <div class="top"><div class="en">LEARNING MATERIALS</div><div class="aud"><span>個人</span><span>企業</span></div></div>
+          <h3>オーダーメイド教材制作</h3>
+          <p>学習者に合わせた教材をつくります。ローマ字・ふりがな・翻訳の切り替え、フラッシュカード、クイズ、ロールプレイなど、使いたくなる仕掛けのある教材が得意です。</p>
+          <ul><li>HTML教材</li><li>単語帳</li><li>文法解説</li><li>練習問題</li></ul>
+        </div>
+        <div class="stub"><span class="no holo">04</span><small>MATERIAL</small><span class="more">Tap ✂</span></div>
+      </article>
+      <article class="ticket reveal" data-href="service/manual.html" tabindex="0" role="link">
+        <div class="main">
+          <div class="top"><div class="en">MANUAL TO MATERIALS</div><div class="aud"><span>外国人向け</span><span>企業</span></div></div>
+          <h3>業務マニュアルの教材化（企業向け）</h3>
+          <p>社内の業務マニュアルを、外国人スタッフが学びやすい日本語教材につくりかえます。やさしい日本語への書きかえ、ふりがな・翻訳、単語リストや確認クイズなど、現場ですぐ使える形に整えます。</p>
+          <ul><li>やさしい日本語</li><li>ふりがな・翻訳</li><li>単語リスト</li><li>確認クイズ</li></ul>
+        </div>
+        <div class="stub"><span class="no holo">05</span><small>MATERIAL</small><span class="more">Tap ✂</span></div>
+      </article>
+      <article class="ticket reveal" data-href="service/interpretation.html" tabindex="0" role="link">
+        <div class="main">
+          <div class="top"><div class="en">INTERPRETATION</div><div class="aud"><span>個人</span><span>企業</span></div></div>
+          <h3>通訳</h3>
+          <p>日本語と英語・韓国語の通訳をします。旅行や観光のアテンド、日本での手続き、打ち合わせやイベントなど、ことばの壁がある場面に寄り添い、人と人とのやりとりをスムーズにつなぎます。</p>
+          <ul><li>日本語⇔英語</li><li>日本語⇔韓国語</li><li>旅行・アテンド</li><li>打ち合わせ・イベント</li></ul>
+        </div>
+        <div class="stub"><span class="no holo">06</span><small>INTERPRET</small><span class="more">Tap ✂</span></div>
+      </article>
+    </div>
+    <div class="sg reveal">
+      <span class="sg-no">III</span>
+      <div><div class="sg-t"><span class="sg-en holo">Creative</span><span class="sg-ja">かたちにする</span></div><p>Web・デザイン・動画・イベントで、想いを届けます。</p></div>
+    </div>
+    <div class="tickets">
+      <article class="ticket reveal" data-href="service/web.html" tabindex="0" role="link">
+        <div class="main">
+          <div class="top"><div class="en">WEB &amp; SLIDES</div><div class="aud"><span>個人</span><span>企業</span></div></div>
+          <h3>Webサイト・スライド制作</h3>
+          <p>学習サイトや会員向けページ、体験レッスン用のスライドなどをつくります。スマホでも見やすく、多言語の切り替えにも対応します。<strong class="self">✦ このサイトも、デザインから制作まで自分で手がけました。</strong></p>
+          <ul><li>学習サイト</li><li>LP</li><li>スライド</li><li>多言語対応</li></ul>
+        </div>
+        <div class="stub"><span class="no holo">07</span><small>WEB</small><span class="more">Tap ✂</span></div>
+      </article>
+      <article class="ticket reveal" data-href="service/design.html" tabindex="0" role="link">
+        <div class="main">
+          <div class="top"><div class="en">DESIGN</div><div class="aud"><span>個人</span><span>企業</span></div></div>
+          <h3>デザイン</h3>
+          <p>名刺やロゴ、SNS画像など、ブランドの「顔」になるデザインをつくります。わたしの名刺「Hanayori.」も、コンセプトからデザインまで自分で手がけました。</p>
+          <ul><li>名刺</li><li>ロゴ</li><li>SNS画像</li><li>ブランディング</li></ul>
+        </div>
+        <div class="stub"><span class="no holo">08</span><small>DESIGN</small><span class="more">Tap ✂</span></div>
+      </article>
+      <article class="ticket reveal" data-href="service/video-sns.html" tabindex="0" role="link">
+        <div class="main">
+          <div class="top"><div class="en">VIDEO &amp; SNS</div><div class="aud"><span>個人</span><span>企業</span></div></div>
+          <h3>動画編集・SNSコンテンツ</h3>
+          <p>YouTubeポッドキャストのカット編集と字幕、Instagramリール、Threadsの投稿文、LINE配信文などを制作します。</p>
+          <ul><li>YouTube編集</li><li>字幕</li><li>リール</li><li>文章制作</li></ul>
+        </div>
+        <div class="stub"><span class="no holo">09</span><small>VIDEO</small><span class="more">Tap ✂</span></div>
+      </article>
+      <article class="ticket reveal" data-href="service/event.html" tabindex="0" role="link">
+        <div class="main">
+          <div class="top"><div class="en">EVENT CREATOR</div><div class="aud"><span>個人</span><span>企業</span></div></div>
+          <h3>イベントクリエイター</h3>
+          <p>学習者や講座生が集まるオフ会・交流イベントを、企画から当日の運営までつくります。会場の雰囲気づくりやスライド、進行まで、参加した人どうしの「つながり」が生まれる場をデザインします。</p>
+          <ul><li>企画・運営</li><li>オフ会・交流会</li><li>イベントスライド</li><li>オンライン／オフライン</li></ul>
+        </div>
+        <div class="stub"><span class="no holo">10</span><small>EVENT</small><span class="more">Tap ✂</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORKS ================= -->
+<section id="works">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">WORKS</div>
+      <h2><span class="en holo">Works</span>制作実績</h2>
+    </div>
+    <div class="filters reveal" id="filters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="lesson">Lesson</button>
+      <button data-f="material">Material</button>
+      <button data-f="web">Web</button>
+      <button data-f="design">Design</button>
+      <button data-f="video">Video / SNS</button>
+      <button data-f="event">Event</button>
+    </div>
+    <div class="works">
+      <article class="w-card reveal" data-cat="design">
+        <div class="thumb photo-thumb"><img src="img/card-front.jpg" alt="Hanayori. の名刺デザイン" loading="lazy"></div>
+        <div class="body"><div class="cat">DESIGN / BRANDING</div>
+        <h3>名刺デザイン「Hanayori.」</h3>
+        <p>自分のブランド「Hanayori.」の名刺を、コンセプトからデザインまで制作。ホログラムの筆記体ロゴ、飛行機の点線、チケット型のレイアウトで「世界とつながる」を表現しました。</p></div>
+      </article>
+      <article class="w-card reveal" data-cat="web design">
+        <div class="thumb photo-thumb"><img src="img/site-top.jpg" alt="このポートフォリオサイトのトップページ" loading="lazy"></div>
+        <div class="body"><div class="cat">WEB / DESIGN</div>
+        <h3>このポートフォリオサイト</h3>
+        <p>今ご覧のこのサイトも、自分でデザイン・制作しました。名刺の世界観をそのままWebに広げ、航路が自動で伸びていく世界地図などの動きをつけています。</p>
+        <a class="lnk" href="#hero">Top →</a></div>
+      </article>
+      <article class="w-card reveal" data-cat="event">
+        <div class="thumb photo-thumb"><img src="img/okinawa.jpg" alt="沖縄オフ会の会場の様子" loading="lazy"></div>
+        <div class="body"><div class="cat">EVENT</div>
+        <h3>沖縄オフ会の企画・運営</h3>
+        <p>オンラインでつながった仲間が沖縄に集まるオフ会を企画・運営。前夜祭やアフターパーティのスライド制作から当日の進行まで担当し、画面越しの仲間が直接出会える場をつくりました。</p></div>
+      </article>
+      <article class="w-card reveal" data-cat="web material">
+        <div class="thumb photo-thumb yt-thumb"><img src="img/daily-vocab.jpg" alt="毎日の日本語単語帳サイトの画面" loading="lazy"></div>
+        <div class="body"><div class="cat">WEB / MATERIAL</div>
+        <h3>毎日の日本語単語帳サイト</h3>
+        <p>日付に合わせて最新の単語帳が自動で表示される学習サイト。フリップカードの3モードゲームと、ふりがなの切り替えに対応しています。</p>
+        <a class="lnk" href="#" target="_blank" rel="noopener">View →</a></div>
+      </article>
+      <article class="w-card reveal" data-cat="web material">
+        <div class="thumb photo-thumb yt-thumb"><img src="img/travel.jpg" alt="旅行用会話教材の漫画（レストラン編）" loading="lazy"></div>
+        <div class="body"><div class="cat">WEB / MATERIAL</div>
+        <h3>旅行用 単語帳＆会話教材</h3>
+        <p>レストラン・入国審査などの場面別に、漫画・フレーズ解説・単語カード・ロールプレイをまとめた会員向け教材サイトです。</p>
+        <a class="lnk" href="#" target="_blank" rel="noopener">View →</a></div>
+      </article>
+      <article class="w-card reveal" data-cat="material lesson">
+        <div class="thumb photo-thumb fit-thumb cm-thumb"><img src="img/custom-material.jpg" alt="生徒さん専用教材「公園で」の画面" loading="lazy"></div>
+        <div class="body"><div class="cat">MATERIAL / LESSON</div>
+        <h3>生徒さん専用オーダーメイド教材</h3>
+        <p>15名以上の生徒さんに合わせて、一人ずつ教材シリーズを制作。ローマ字・ふりがな・英語・韓国語の切り替えなど、母語や読める文字に合わせて仕様を変えています。</p></div>
+      </article>
+      <article class="w-card reveal" data-cat="lesson web">
+        <div class="thumb" style="--r:180deg"><span>06</span></div>
+        <div class="body"><div class="cat">LESSON / SLIDE</div>
+        <h3>体験レッスン用スライドデッキ</h3>
+        <p>目標の確認からレッスン体験、プラン提案までの流れをまとめた画面共有用スライド。日英韓の切り替えとPDF印刷に対応しています。</p></div>
+      </article>
+      <article class="w-card reveal" data-cat="material">
+        <div class="thumb photo-thumb fit-thumb"><img src="img/ni-de.jpg" alt="文法解説教材「に vs で」のスライド" loading="lazy"></div>
+        <div class="body"><div class="cat">MATERIAL</div>
+        <h3>文法解説教材「に vs で」</h3>
+        <p>まちがえやすい助詞「に」と「で」を、イラスト・例文・ふりがな・英訳で見比べて理解する日英バイリンガル教材です。</p></div>
+      </article>
+      <article class="w-card reveal" data-cat="video">
+        <div class="thumb" style="--r:300deg"><span>08</span></div>
+        <div class="body"><div class="cat">VIDEO</div>
+        <h3>YouTubeポッドキャスト編集</h3>
+        <p>対談動画のカット編集から字幕ファイル（srt／タイムコード付きテキスト）の作成、確認リストの作成までを担当しています。</p></div>
+      </article>
+      <article class="w-card reveal" data-cat="video">
+        <div class="thumb" style="--r:30deg"><span>09</span></div>
+        <div class="body"><div class="cat">VIDEO / SNS</div>
+        <h3>Instagramリール制作</h3>
+        <p>日本語と翻訳の2段字幕で見せる会話リール（英語版・韓国語版）や、売上報告のvlogリールなどを制作しました。</p></div>
+      </article>
+      <article class="w-card reveal" data-cat="video">
+        <div class="thumb photo-thumb yt-thumb"><img src="img/youtube.jpg" alt="YouTubeチャンネル【たのしく日本語】HARUの時間" loading="lazy"></div>
+        <div class="body"><div class="cat">VIDEO / CHANNEL</div>
+        <h3>YouTube【たのしく日本語】HARUの時間</h3>
+        <p>日本語学習者向けのYouTubeチャンネルを運営。企画・字幕・タイトル改善まで自分で行い、登録者は3,100人をこえました。</p>
+        <a class="lnk" href="https://www.youtube.com/@Haru-real-Japanese" target="_blank" rel="noopener">Channel →</a></div>
+      </article>
+      <article class="w-card reveal" data-cat="video">
+        <div class="thumb" style="--r:150deg"><span>11</span></div>
+        <div class="body"><div class="cat">SNS / WRITING</div>
+        <h3>Threads・LINE配信の文章制作</h3>
+        <p>日本語教師の実体験をもとにしたThreadsの投稿や、講座の受講生に向けたLINE配信文を、アカウントの口調に合わせて書いています。</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="c-card reveal">
+      <span class="sparkle" style="left:4%;top:10%" data-sp></span>
+      <div class="c-main">
+        <div class="eyebrow">CONTACT</div>
+        <h2><span class="en holo">Let's connect.</span>次のつながりを、一緒に。</h2>
+        <p>日本語レッスン、教材・Webサイト制作、動画編集など、お気軽にご相談ください。「こんなことできる？」の段階でも大歓迎です。</p>
+        <div class="btns">
+          <a class="btn pri" href="mailto:hanayori.haruka@gmail.com">✉ メールで相談する</a>
+          <a class="btn sec" href="https://pensight.com/x/haruka_nihongo" target="_blank" rel="noopener">✦ 日本語レッスンを予約する</a>
+          <a class="btn sec" href="https://www.youtube.com/@Haru-real-Japanese" target="_blank" rel="noopener">YouTube</a>
+        </div>
+      </div>
+      <div class="c-stub">
+        <div class="route">JPN<i>↓</i>YOU</div>
+        <div class="mail"><span class="mi" aria-hidden="true">✉&#xFE0E;</span><br>hanayori.haruka<br>@gmail.com</div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <a href="#hero" class="logo holo">Hanayori.</a>
+    <small>© 2026 SATO HARUKA — WHERE NEW CONNECTIONS BLOOM.</small>
+  </footer>
+</section>
+
+<script src="map-dots.js"></script>
+<script>
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const NS='http://www.w3.org/2000/svg';
+
+  /* sparkles */
+  const SP='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg>';
+  document.querySelectorAll('[data-sp]').forEach(s=>s.innerHTML=SP);
+
+  /* header */
+  const hdr=$('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>40),{passive:true});
+
+  /* hero: plane flies along the dotted loop */
+  const trail=$('trail'), plane=$('heroPlane'), L=trail.getTotalLength();
+  trail.style.strokeDasharray='1 5';
+  function placePlane(t){
+    const p=trail.getPointAtLength(L*t), q=trail.getPointAtLength(Math.min(L,L*t+1));
+    const ang=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI+90;
+    plane.setAttribute('transform',`translate(${p.x},${p.y}) rotate(${ang}) scale(1.05) translate(-12,-12)`);
+  }
+  // draw trail progressively using a clipPath rectangle approach: simpler — animate opacity of trail via dashoffset on a solid copy used as mask
+  const defs=document.createElementNS(NS,'defs'), m=document.createElementNS(NS,'mask'); m.id='trailMask';
+  const mp=document.createElementNS(NS,'path'); mp.setAttribute('d',trail.getAttribute('d'));
+  mp.setAttribute('stroke','#fff'); mp.setAttribute('stroke-width','8'); mp.setAttribute('fill','none');
+  mp.style.strokeDasharray=L; mp.style.strokeDashoffset=L; m.appendChild(mp); defs.appendChild(m);
+  trail.ownerSVGElement.prepend(defs); trail.setAttribute('mask','url(#trailMask)');
+  if(reduce){mp.style.strokeDashoffset=0;placePlane(1);plane.setAttribute('opacity',1);}
+  else{
+    let t0=null; const dur=2400, delay=1100;
+    const step=ts=>{t0??=ts; const k=clamp((ts-t0-delay)/dur,0,1), e=1-Math.pow(1-k,3);
+      if(k>0){plane.setAttribute('opacity',1);} mp.style.strokeDashoffset=L*(1-e); placePlane(Math.max(.001,e));
+      if(k<1)requestAnimationFrame(step);};
+    requestAnimationFrame(step);
+  }
+
+  /* hero: gentle 3D tilt + sheen */
+  const card=$('bcard');
+  if(!reduce && matchMedia('(hover:hover)').matches){
+    $('hero').addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform=`rotateY(${x*6}deg) rotateX(${-y*6}deg)`; card.style.setProperty('--gx',(50+x*-120)+'%');
+    });
+    $('hero').addEventListener('mouseleave',()=>{card.style.transform='';});
+  }
+
+  /* hero: tap the card -> stub tears off -> go to next section */
+  let tearing=false;
+  card.addEventListener('click',e=>{
+    if(e.target.closest('a[href^="mailto"]')) return;
+    e.preventDefault();
+    const next=$('concept');
+    if(card.classList.contains('torn')||reduce){next.scrollIntoView({behavior:reduce?'auto':'smooth'});return;}
+    if(tearing) return; tearing=true;
+    card.style.transform='';
+    card.classList.add('tug');
+    setTimeout(()=>{card.classList.remove('tug');card.classList.add('torn');},170);
+    setTimeout(()=>{next.scrollIntoView({behavior:'smooth'});tearing=false;},650);
+  });
+  let leftTop=false;
+  addEventListener('scroll',()=>{
+    if(scrollY>innerHeight*.5) leftTop=true;
+    if(card.classList.contains('torn')&&leftTop&&scrollY<30){
+      leftTop=false;
+      card.classList.remove('torn');card.classList.add('reissue');
+      setTimeout(()=>card.classList.remove('reissue'),750);
+    }
+  },{passive:true});
+
+  /* service tickets: tap -> stub tears -> detail page */
+  document.querySelectorAll('.ticket[data-href]').forEach(t=>{
+    const go=()=>{
+      if(t.classList.contains('tug')||t.classList.contains('torn'))return;
+      if(reduce){location.href=t.dataset.href;return;}
+      t.classList.add('tug');
+      setTimeout(()=>{t.classList.remove('tug');t.classList.add('torn');},170);
+      setTimeout(()=>{location.href=t.dataset.href;},720);
+    };
+    t.addEventListener('click',go);
+    t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  });
+  addEventListener('pageshow',()=>document.querySelectorAll('.ticket.torn,.ticket.tug').forEach(t=>t.classList.remove('torn','tug')));
+
+  /* map: dots */
+  const g=$('dots'); let html='';
+  MAP.dots.split(';').forEach(s=>{const [x,y]=s.split(',');html+=`<circle class="dot" cx="${x}" cy="${y}" r="1.25"/>`;});
+  MAP.jp.split(';').forEach(s=>{const [x,y]=s.split(',');html+=`<circle class="jp" cx="${x}" cy="${y}" r="1.6"/>`;});
+  g.innerHTML=html;
+
+  /* map: arcs from Japan */
+  const O=[243,116];
+  const dests=[[78,74,-40],[368,80,-38],[420,192,-30],[272,222,22],[214,178,10],[96,196,30]]; // x,y,bend
+  const arcsG=$('arcs'), arcs=[];
+  dests.forEach(([x,y,b])=>{
+    const mx=(O[0]+x)/2, my=(O[1]+y)/2, dx=x-O[0], dy=y-O[1], len=Math.hypot(dx,dy);
+    const cx=mx+(-dy/len)*b*Math.sign(dx||1), cy=my+(dx/len)*b*Math.sign(dx||1)-Math.abs(b)*.4;
+    const d=`M${O[0]} ${O[1]} Q${cx} ${cy} ${x} ${y}`;
+    const p=document.createElementNS(NS,'path'); p.setAttribute('d',d); p.setAttribute('class','arc');
+    const dash=document.createElementNS(NS,'path'); dash.setAttribute('d',d); dash.setAttribute('class','arc-dash');
+    const a=document.createElementNS(NS,'path'); a.setAttribute('class','arrow');
+    a.setAttribute('d','M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z');
+    arcsG.append(p,dash,a);
+    const L=p.getTotalLength(); p.style.strokeDasharray=L; p.style.strokeDashoffset=L;
+    const end=p.getPointAtLength(L), pre=p.getPointAtLength(L-2), ang=Math.atan2(end.y-pre.y,end.x-pre.x)*180/Math.PI+90;
+    a.setAttribute('transform',`translate(${end.x},${end.y}) rotate(${ang}) scale(.42) translate(-12,-12)`);
+    arcs.push({p,a,L});
+  });
+  const mapSec=$('map'), counter=$('mapCounter');
+  /* autoplay: routes draw one after another while the map is on screen, then replay */
+  const STEP=.55, DRAW=1.1, HOLD=3.6, FADE=.8;
+  const ALL=(arcs.length-1)*STEP+DRAW, CYCLE=ALL+HOLD+FADE;
+  let t0=null, raf=0, visible=false, lastDone=-1;
+  function setCounter(done){
+    if(done===lastDone)return; lastDone=done;
+    counter.textContent= done===0?'CONNECTING …':done<arcs.length?`CONNECTING — ${done} / ${arcs.length}`:'CONNECTED ✦ WORLDWIDE';
+  }
+  function draw(t){
+    let done=0;
+    arcs.forEach((a,i)=>{
+      const k=clamp((t-i*STEP)/DRAW,0,1), e=1-Math.pow(1-k,3);
+      a.p.style.strokeDashoffset=a.L*(1-e); a.a.classList.toggle('on',k>=1); if(k>=1)done++;
+    });
+    arcsG.style.opacity= t>ALL+HOLD ? 0 : 1;
+    setCounter(done);
+  }
+  function tick(now){
+    if(t0===null)t0=now;
+    let t=(now-t0)/1000;
+    if(t>=CYCLE){t0=now;t=0;}
+    draw(t);
+    if(visible)raf=requestAnimationFrame(tick);
+  }
+  if(reduce){draw(ALL);}
+  else{
+    new IntersectionObserver(es=>es.forEach(e=>{
+      visible=e.isIntersecting;
+      cancelAnimationFrame(raf);
+      if(visible){t0=null;raf=requestAnimationFrame(tick);}
+    }),{threshold:.3}).observe(mapSec);
+    draw(0);
+  }
+
+  /* reveal */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* works filter */
+  $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+    const f=b.dataset.f;document.querySelectorAll('.w-card').forEach(c=>c.classList.toggle('hide',f!=='all'&&!c.dataset.cat.split(' ').includes(f)));});
+})();
+</script>
+<script src="i18n.js"></script>
+<script src="mail.js"></script>
+</body>
+</html>
